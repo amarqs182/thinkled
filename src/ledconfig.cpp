@@ -147,12 +147,14 @@ AppConfig AppConfig::defaults() {
     AppConfig cfg;
 
     // Power button / fingerprint reader ring (tpacpi::power).
+    // Use solid (steady on) while the capacitive sensor is actively waiting for a
+    // finger so LED switching transients do not trigger false touches.
     cfg.power.id = "power";
     cfg.power.sysfsName = "tpacpi::power";
     cfg.power.idle = {true, "solid", 100, "#FFFFFF", 600, 0};
     cfg.power.events = {
-        {"fingerprint_needed", {true, "blink_fast", 100, "#00E676", 250, 0}},
-        {"fingerprint_enroll", {true, "pulse", 100, "#00E676", 500, 0}},
+        {"fingerprint_needed", {true, "solid", 100, "#00E676", 250, 0}},
+        {"fingerprint_enroll", {true, "solid", 100, "#00E676", 500, 0}},
         {"fingerprint_match", {true, "double_flash", 100, "#00E676", 150, 1200}},
         {"fingerprint_fail", {true, "sos", 100, "#FFB300", 120, 1500}},
         {"notification", {false, "double_flash", 100, "#38BDF8", 180, 2000}},

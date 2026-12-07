@@ -179,10 +179,11 @@ void ThinkLedDaemon::onVerifyStatus(const QString &result, bool done) {
 
     if (result == QLatin1String("verify-match")) {
         triggerTransientEvent(QStringLiteral("fingerprint_match"));
-    } else if (result == QLatin1String("verify-no-match")) {
+    } else if (result == QLatin1String("verify-no-match") && done) {
         triggerTransientEvent(QStringLiteral("fingerprint_fail"));
     } else if (result == QLatin1String("verify-retry-scan")) {
-        triggerTransientEvent(QStringLiteral("fingerprint_fail"), 700);
+        // Keep fingerprint_needed active without blinking/toggling the power LED
+        // mid-scan, which can induce capacitive false touches on integrated sensors.
         m_fpSafetyTimer.start();
     }
 }

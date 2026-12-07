@@ -237,7 +237,7 @@ private slots:
 
         // Fingerprint prompt activates fingerprint_needed immediately.
         daemon.onVerifyFingerSelected("right-index-finger");
-        QCOMPARE(daemon.resolveEffect("power").animation, QString("blink_fast"));
+        QCOMPARE(daemon.resolveEffect("power").animation, QString("solid"));
         QCOMPARE(daemon.resolveEffect("lid").animation, QString("blink_fast"));
 
         // Match clears fingerprint_needed and triggers transient confirmation.
