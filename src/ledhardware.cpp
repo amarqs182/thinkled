@@ -206,10 +206,10 @@ bool LedHardware::isAnimated(const LedEffect &effect) {
 
 QString LedHardware::udevRulesText() {
     return QStringLiteral(
-        "# Allow local desktop users (wheel / uaccess) to control ThinkPad LEDs without root\n"
-        "ACTION==\"add\", SUBSYSTEM==\"leds\", KERNEL==\"tpacpi::power|tpacpi::lid_logo_dot\", "
-        "RUN+=\"/bin/chgrp wheel /sys%p/brightness /sys%p/trigger\", "
-        "RUN+=\"/bin/chmod 0664 /sys%p/brightness /sys%p/trigger\"\n");
+        "# Allow local desktop users (wheel) to control ThinkPad LEDs without root\n"
+        "ACTION==\"add|change\", SUBSYSTEM==\"leds\", KERNEL==\"tpacpi::power|tpacpi::lid_logo_dot\", "
+        "RUN+=\"/usr/bin/chgrp wheel /sys%p/brightness /sys%p/trigger\", "
+        "RUN+=\"/usr/bin/chmod 0664 /sys%p/brightness /sys%p/trigger\"\n");
 }
 
 QString LedHardware::systemdUnitText(const QString &binaryPath) {
