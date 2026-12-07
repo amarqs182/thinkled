@@ -121,6 +121,11 @@ void ThinkLedDaemon::setupDbusWatchers() {
                        QStringLiteral("net.reactivated.Fprint.Device"),
                        QStringLiteral("EnrollStatus"),
                        this, SLOT(onEnrollStatus(QString, bool)));
+        sysBus.connect(QStringLiteral("net.reactivated.Fprint"),
+                       QStringLiteral("/net/reactivated/Fprint/Device/0"),
+                       QStringLiteral("org.freedesktop.DBus.Properties"),
+                       QStringLiteral("PropertiesChanged"),
+                       this, SLOT(onFprintPropertiesChanged(QString, QVariantMap, QStringList)));
 
         // UPower battery & AC state changes.
         sysBus.connect(QStringLiteral("org.freedesktop.UPower"),
@@ -199,6 +204,27 @@ void ThinkLedDaemon::onEnrollStatus(const QString &result, bool done) {
     } else {
         setEventActive(QStringLiteral("fingerprint_enroll"), true);
         m_enrollSafetyTimer.start();
+    }
+}
+
+void ThinkLedDaemon::onFprintPropertiesChanged(const QString &interface, const QVariantMap &changed,
+                                               const QStringList &invalidated) {
+    Q_UNUSED(invalidated);
+    if (interface != QLatin1String("net.reactivated.Fprint.Device"))
+        return;
+    if (!changed.contains(QStringLiteral("finger-needed")))
+        return;
+
+    const bool needed = changed.value(QStringLiteral("finger-needed")).toBool();
+    if (!needed) {
+        m_fpSafetyTimer.stop();
+        m_enrollSafetyTimer.stop();
+        setEventActive(QStringLiteral("fingerprint_needed"), false);
+        setEventActive(QStringLiteral("fingerprint_enroll"), false);
+    } else if (!m_activeEvents.contains(QStringLiteral("fingerprint_needed"))
+               && !m_activeEvents.contains(QStringLiteral("fingerprint_enroll"))) {
+        setEventActive(QStringLiteral("fingerprint_needed"), true);
+        m_fpSafetyTimer.start();
     }
 }
 

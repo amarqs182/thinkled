@@ -39,6 +39,8 @@ public slots:
     void onVerifyFingerSelected(const QString &finger);
     void onVerifyStatus(const QString &result, bool done);
     void onEnrollStatus(const QString &result, bool done);
+    void onFprintPropertiesChanged(const QString &interface, const QVariantMap &changed,
+                                   const QStringList &invalidated);
     void onUPowerPropertiesChanged(const QString &interface, const QVariantMap &changed,
                                    const QStringList &invalidated);
     void onLoginPropertiesChanged(const QString &interface, const QVariantMap &changed,
