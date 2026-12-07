@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=ThinkLED
+Comment=Configure ThinkPad fingerprint and lid logo LEDs
+Comment[pt_BR]=Configure os LEDs do sensor de digitais e do logo da tampa do ThinkPad
+Comment[da]=Konfigurer ThinkPad fingeraftryks- og låglogo-LED'er
+Exec=thinkled
+Icon=thinkled
+Terminal=false
+Categories=Settings;HardwareSettings;Utility;
+Keywords=thinkpad;led;fingerprint;lid;power;
+StartupWMClass=thinkled
